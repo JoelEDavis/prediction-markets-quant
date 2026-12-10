@@ -16,20 +16,23 @@ class KalshiREST:
         self.timeout = timeout
         self.max_attempts = max_attempts
         self.backoff_factor = backoff_factor
-        self.session = requests.Session()
 
         if max_attempts <= 0:
             raise ValueError(f"Not enough attempts: {max_attempts}")
-        if timeout < 0:
+        if timeout <= 0:
             raise ValueError(f"Timeout too low: {timeout}")
         if backoff_factor < 0:
             raise ValueError(f"Backoff factor too low: {backoff_factor}")
 
-    def get(self, endpoint) -> requests.Response:
+        self.session = requests.Session()
+
+    def get(self, endpoint: str, params: dict | None = None) -> requests.Response:
         get_url = self.base_url + endpoint
         for attempt in range(self.max_attempts):
             try:
-                response = self.session.get(get_url, timeout=self.timeout)
+                response = self.session.get(
+                    get_url, timeout=self.timeout, params=params
+                )
                 response.raise_for_status()
                 return response
 

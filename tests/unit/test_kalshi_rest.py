@@ -17,4 +17,5 @@ def test_get_exchange_status():
     rest.session.get.assert_called_once_with(
         "https://external-api.kalshi.com/trade-api/v2" + EXCHANGE_STATUS,
         timeout=10,
+        params=None,
     )

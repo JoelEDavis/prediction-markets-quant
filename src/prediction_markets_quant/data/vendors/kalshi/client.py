@@ -9,16 +9,14 @@ class KalshiClient:
     def get_exchange_status(self):
         return self._rest.get(EXCHANGE_STATUS)
 
-    def get_markets(self, limit: int = 100):
-        market_request = f"{MARKETS}?limit={limit}"
-        return self._rest.get(market_request)
+    def get_markets(self, params: dict | None = None):
+        return self._rest.get(MARKETS, params)
 
     def get_historical_cutoff(self):
         return self._rest.get(HIST_CUTOFF)
 
-    def get_historical_markets(self, limit: int = 100):
-        hist_market_request = f"{HIST_MARKETS}?limit={limit}"
-        return self._rest.get(hist_market_request)
+    def get_historical_markets(self, params: dict | None = None):
+        return self._rest.get(HIST_MARKETS, params)
 
     def close(self):
         self._rest.close()

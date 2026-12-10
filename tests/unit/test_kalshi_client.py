@@ -29,10 +29,10 @@ def test_kalshi_client_gets_markets():
     client._rest = Mock()
     client._rest.get.return_value = mock_response
 
-    result = client.get_markets(limit=50)
+    result = client.get_markets(params={"limit": 50})
 
     assert result is mock_response
-    client._rest.get.assert_called_once_with(f"{MARKETS}?limit=50")
+    client._rest.get.assert_called_once_with(MARKETS, {"limit": 50})
 
 
 def test_kalshi_client_gets_historical_cutoff():
@@ -55,7 +55,7 @@ def test_kalshi_client_gets_historical_markets():
     client._rest = Mock()
     client._rest.get.return_value = mock_response
 
-    result = client.get_historical_markets(limit=250)
+    result = client.get_historical_markets(params={"limit": 250})
 
     assert result is mock_response
-    client._rest.get.assert_called_once_with(f"{HIST_MARKETS}?limit=250")
+    client._rest.get.assert_called_once_with(HIST_MARKETS, {"limit": 250})

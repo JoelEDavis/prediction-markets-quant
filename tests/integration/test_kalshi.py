@@ -39,7 +39,7 @@ def test_kalshi_historical_cutoff():
 def test_kalshi_historical_markets():
     client = KalshiClient()
     try:
-        markets = client.get_historical_markets(limit=10)
+        markets = client.get_historical_markets(params={"limit": 10})
 
         data = markets.json()
 
@@ -55,7 +55,7 @@ def test_kalshi_historical_markets():
 def test_kalshi_historical_market_deep():
     client = KalshiClient()
     try:
-        markets = client.get_historical_markets(limit=1)
+        markets = client.get_historical_markets(params={"limit": 1})
 
         assert markets.status_code == 200
 
