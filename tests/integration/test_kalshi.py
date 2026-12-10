@@ -16,3 +16,37 @@ def test_kalshi_api():
 
     finally:
         client.close()
+
+
+def test_kalshi_historical_cutoff():
+    client = KalshiClient()
+    try:
+        cutoff = client.get_historical_cutoff()
+
+        data = cutoff.json()
+
+        assert cutoff.status_code == 200
+        assert isinstance(data, dict)
+        assert "market_positions_last_updated_ts" in data
+        assert "market_settled_ts" in data
+        assert "orders_updated_ts" in data
+        assert "trades_created_ts" in data
+
+    finally:
+        client.close()
+
+
+def test_kalshi_historical_markets():
+    client = KalshiClient()
+    try:
+        markets = client.get_historical_markets(limit=10)
+
+        data = markets.json()
+
+        assert markets.status_code == 200
+        assert isinstance(data, dict)
+        assert isinstance(data["markets"], list)
+        assert "cursor" in data
+
+    finally:
+        client.close()
