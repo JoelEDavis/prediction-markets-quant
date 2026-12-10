@@ -50,3 +50,24 @@ def test_kalshi_historical_markets():
 
     finally:
         client.close()
+
+
+def test_kalshi_historical_market_deep():
+    client = KalshiClient()
+    try:
+        markets = client.get_historical_markets(limit=1)
+
+        assert markets.status_code == 200
+
+        data = markets.json()
+
+        assert len(data["markets"]) > 0
+
+        market = data["markets"][0]
+
+        assert "status" in market
+        assert isinstance(market["last_price_dollars"], str)
+        assert isinstance(market["ticker"], str)
+
+    finally:
+        client.close()
