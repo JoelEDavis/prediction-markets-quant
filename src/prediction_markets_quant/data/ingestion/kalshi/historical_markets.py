@@ -1,12 +1,13 @@
+from prediction_markets_quant.data.storage.market_repository import MarketRepository
 from prediction_markets_quant.data.vendors.kalshi.client import KalshiClient
 
 
 class HistoricalMarketsIngestion:
     def __init__(self):
         self.client = KalshiClient()
+        self.repository = MarketRepository()
 
     def pull_historical_markets(self):
-        all_markets = []
         cursor = None
 
         try:
@@ -22,12 +23,10 @@ class HistoricalMarketsIngestion:
                 markets = data["markets"]
                 cursor = data["cursor"]
 
-                all_markets.extend(markets)
+                self.repository.save_markets(markets)
 
                 if not cursor:
                     break
-
-            return all_markets
 
         finally:
             self.client.close()
